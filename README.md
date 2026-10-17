@@ -7,7 +7,11 @@
 
 A source-grounded AI app for asking questions about UK public policy in plain English.
 
-> ⭐ Star this repo if you find it useful. Public-facing AI projects grow through visibility, feedback, and community support.
+> If you find this project useful, please support it:
+>
+> - ⭐ Star the repo on GitHub
+> - 🍴 Fork it
+> - 💬 Leave feedback in issues
 
 ## Problem statement
 
@@ -194,6 +198,12 @@ Do not commit API keys, database credentials, or other private credentials. Use 
 
 ## Star this project
 
-If you find this project useful, please consider starring the repository and sharing it with others. A star is a small but meaningful signal of support and helps increase visibility for the project.
+If you find this project useful, please:
+
+- ⭐ Star the repo on GitHub
+- 🍴 Fork it
+- 💬 Leave feedback in issues
+
+A star, fork, or issue comment is a small but meaningful signal of support and helps increase visibility for the project.
 
 ---

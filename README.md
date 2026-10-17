@@ -5,65 +5,69 @@
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933.svg)]()
 [![React](https://img.shields.io/badge/React-18-61DAFB.svg)]()
 
-A public-facing, open-source RAG application for finding and understanding UK public policy information in plain English.
+A source-grounded AI app for asking questions about UK public policy in plain English.
 
-> ⭐ If this project helps make public information easier to understand, please star it. Public visibility and community feedback are important for growth, credibility, and future improvements.
+> ⭐ Star this repo if you find it useful. Public-facing AI projects grow through visibility, feedback, and community support.
 
-## Why this project matters
+## Problem statement
 
-Public policy and official guidance are often difficult to navigate because they are written for specialists and scattered across many sources. This project demonstrates how AI-assisted retrieval can help people:
+Public policy information is often scattered across multiple official sources, written in specialist language, and hard to navigate for non-experts. People often need answers to questions like:
 
-- search public policy information faster
-- see the exact sources behind each answer
-- understand complex guidance in simpler language
-- explore linked documents without losing context
+- How do I qualify for a benefit?
+- What documents do I need for a service?
+- What are the actual rules behind a policy decision?
 
-This project is intentionally designed as a transparent, source-grounded assistant rather than a black-box answer generator.
-
-## Independent project notice
-
-This is an independent community project and is not affiliated with, endorsed by, sponsored by, or operated by the UK Government, GOV.UK, or any public authority. References to public agencies or websites are only to identify information sources. Always verify the current rules, deadlines, and official guidance before making a real-world decision.
+This project tackles that challenge by combining retrieval and AI to surface grounded answers with references to the source material.
 
 ## What it does
 
-Users can ask questions about areas such as benefits, immigration procedures, public services, healthcare guidance, and general policy questions. The system:
+Policy Q&A is a RAG-style assistant for UK public policy questions. It can:
 
-1. retrieves relevant documents from configured public sources
-2. ranks the most relevant passages
-3. uses grounded prompting to answer based on those documents
-4. shows source references and supporting context
-5. presents the answer in plain English
+- search relevant government and policy source material
+- retrieve the most relevant passages and documents
+- answer questions in plain English
+- show evidence and source references alongside each answer
+- help users browse policy topics without losing the traceability of the original information
 
-## Example use cases
+### Example questions
 
 - "How do I apply for Child Benefit?"
 - "What documents are required for a UK passport application?"
 - "What are the key rules around Universal Credit?"
-- "What is the difference between various public service eligibility rules?"
+- "What support is available for families in the UK?"
+
+## Key features
+
+- Source-grounded answers using retrieval-augmented generation
+- Clear UI for asking questions and exploring policy content
+- Relevant document citations for trust and transparency
+- Browseable policy data and document indexes
+- Dockerized local setup for easy onboarding
+- Open-source design with a transparent architecture
 
 ## Tech stack
 
 | Layer | Stack |
 | --- | --- |
-| Frontend | React + TypeScript + Vite + Tailwind CSS |
-| Backend | Node.js + Express + TypeScript |
-| AI / RAG | LangChain + OpenAI embeddings and chat models |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Backend | Node.js, Express, TypeScript |
+| AI / Retrieval | LangChain, OpenAI + Claude-compatible LLM flow |
 | Database | PostgreSQL + pgvector |
-| Infrastructure | Docker + Docker Compose |
+| Infrastructure | Docker, Docker Compose |
 
-## Application preview
+## Demo and screenshots
 
-Application screenshots (local running UI):
+The app is designed for a simple, readable experience that makes policy research easier.
 
-![App demo main view](docs/images/app-demo.png)
-![Ask a question demo](docs/images/app-ask-question-demo.png)
-![Browse policies demo](docs/images/app-browse-policy-demo.png)
-![Browse policies demo 2](docs/images/app-browse-policy-demo1.png)
-![Browse policies demo 3](docs/images/app-browse-policy-demo2.png)
+![Main app dashboard](docs/images/app-demo.png)
+![Ask a question interface](docs/images/app-ask-question-demo.png)
+![Browse policies view](docs/images/app-browse-policy-demo.png)
+![Policy browsing details](docs/images/app-browse-policy-demo1.png)
+![Additional policy search view](docs/images/app-browse-policy-demo2.png)
 
 ## Architecture
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the system design, request flow, and module layout.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the system design, request flow, and project structure.
 
 ## Project structure
 
@@ -83,18 +87,23 @@ policy-qa-system/
 │   ├── src/
 │   ├── package.json
 │   └── vite.config.ts
-└── SEO.md
+├── docs/
+│   └── images/
+├── SEO.md
+└── NOTICE.md
 ```
 
 ## Quick start
 
 ### Prerequisites
 
-- Node.js 18 or newer (for local dev)
+- Node.js 18+
 - npm
-- PostgreSQL with pgvector support (or use the bundled Postgres in Docker Compose)
-- Claude API key (`CLAUDE_API_KEY`) for LLM answer generation — required for RAG generation in this repo
-- OpenAI API key (`OPENAI_API_KEY`) only if you want OpenAI embeddings (optional). If omitted, the server will use a keyword/full-text fallback for retrieval.
+- Docker and Docker Compose
+- PostgreSQL with pgvector support, or the Dockerized Postgres service in this repo
+- At least one AI provider key:
+  - `CLAUDE_API_KEY` for Claude-backed generation
+  - `OPENAI_API_KEY` for OpenAI embeddings if you want that path enabled
 
 ### 1) Clone the repository
 
@@ -111,90 +120,80 @@ npm install
 
 ### 3) Configure environment variables
 
-Copy the backend sample environment file:
+Create the local backend config file from the example:
 
 ```bash
 cp backend/.env.example backend/.env
 ```
 
-Then update the values in backend/.env with your own local configuration.
-
-Example:
+Then update `backend/.env` with your own local values:
 
 ```env
 NODE_ENV=development
 PORT=3000
 OPENAI_API_KEY=your_openai_key_here
+CLAUDE_API_KEY=your_claude_key_here
 DATABASE_URL=postgresql://user:password@localhost:5432/policy_qa
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_NAME=policy_qa
+DATABASE_USER=user
+DATABASE_PASSWORD=password
+LOG_LEVEL=info
 ```
 
-### 4) Start local services
+> Keep `.env` local and never commit real credentials.
+
+### 4) Start the database
 
 ```bash
 docker compose up -d postgres
+```
+
+### 5) Start the app
+
+```bash
 npm run dev
 ```
 
-The frontend and backend should start in local development mode.
+This starts the backend and frontend together in local development mode.
 
-### 5) Seed or ingest content
+### 6) Seed or ingest content
 
 ```bash
 npm run seed:policies
 ```
 
-If you want to ingest data into the retrieval layer:
+If you want to populate the retrieval layer with additional documents:
 
 ```bash
 npm run ingest:documents
 ```
 
-## Usage
+Open the frontend in your browser and start asking policy questions.
 
-Open the frontend in your browser and ask questions such as:
+## Why this project matters
 
-```text
-How do I apply for Universal Credit?
-What documents do I need for a passport?
-What support is available for families?
-```
+This project is designed to make complex public information easier to understand, more transparent, and easier to search. It is a practical example of AI being used responsibly: answers are grounded in source material instead of relying on a black-box response.
 
-The app should return a grounded answer with citations and related source references.
+## Independent project notice
 
-## Open-source quality and public visibility
-
-To make the repository stronger for public viewing and GitHub discovery:
-
-- keep the README focused, concise, and readable
-- document the architecture clearly
-- use a proper MIT license
-- avoid secrets and environment files in the repo
-- maintain a low-friction setup experience
-- add a roadmap and future improvements section over time
-- publish a clean, well-structured issue and PR flow
-
-
+This is an independent community project and is not affiliated with, endorsed by, sponsored by, or operated by the UK Government, GOV.UK, or any public authority. References to public agencies and websites are used only to identify information sources. Please verify current rules, deadlines, and official guidance before making real-world decisions.
 
 ## Contributing
 
-Contributions are welcome. Whether you are improving the retrieval flow, frontend UX, documentation, or ingestion pipeline, please keep the changes focused and clearly explained.
+Contributions are welcome. If you want to improve the retrieval flow, UX, documentation, ingestion pipeline, or evaluation quality, please open a focused issue or pull request with clear context and a small, well-scoped change.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the [MIT License](LICENSE).
 
 ## Security
 
-Do not commit real API keys, database credentials, or private tokens. Use local environment files only and keep them out of version control. If you discover a security issue, please report it privately before opening a public issue.
+Do not commit API keys, database credentials, or other private credentials. Use local `.env` files and keep them out of source control.
 
 ## Star this project
 
-This repository is built to be a professional, public-facing project that can be shown to recruiters, collaborators, and visa reviewers. A clean README, architecture docs, and open-source hygiene all help signal seriousness.
-
-If this project is useful, a GitHub star is a small but meaningful signal of support.
-
-
-If you find this project helpful, please consider starring the repository and sharing it with others.
-
+If you find this project useful, please consider starring the repository and sharing it with others. A star is a small but meaningful signal of support and helps increase visibility for the project.
 
 ---

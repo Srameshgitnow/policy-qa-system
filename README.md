@@ -207,3 +207,17 @@ If you find this project useful, please:
 A star, fork, or issue comment is a small but meaningful signal of support and helps increase visibility for the project.
 
 ---
+
+### Verified policy snapshot
+
+The figures below are a current-source reference for 2026-27, not a transcript from a running application. The application should be used with retrieved, dated source records and live GOV.UK links shown beside each answer.
+
+- **Source checked:** 26 November 2026
+- [GOV.UK — Child Benefit: what you'll get](https://www.gov.uk/child-benefit/what-youll-get)
+- Two children receive £27.05 a week for the eldest or only child and £17.90 a week for the additional child: £44.95 a week, or £2,337.40 a year on a 52-week basis.
+- [GOV.UK — High Income Child Benefit Charge](https://www.gov.uk/child-benefit-tax-charge)
+- The threshold is over £60,000 for tax years from 2024-25; it was over £50,000 for tax years up to and including 2023-24.
+
+For passport questions, use [GOV.UK — what documents you need for a first adult passport](https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply) rather than a generic document checklist. Requirements vary by birth, nationality and application circumstances. Supporting documents must be checked against the current application page before use.
+
+> Policy figures and requirements change. A RAG answer is not a guarantee of accuracy: always verify dates and amounts against the cited official source before relying on them.

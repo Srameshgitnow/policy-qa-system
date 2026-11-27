@@ -3,60 +3,46 @@ import { logger } from '../../utils/logger.js';
 
 const seedPolicies = [
   {
-    title: 'Child Benefit rates 2024-2025',
+    title: 'Child Benefit: 2026-2027 rates',
     category: 'benefits',
     source: 'gov.uk',
-    url: 'https://gov.uk/child-benefit',
-    sourceDate: '2024-01-01',
-    content: `Child Benefit is a monthly payment to help with the cost of bringing up children.
+    url: 'https://www.gov.uk/child-benefit/what-youll-get',
+    sourceDate: '2026-04-06',
+    content: `Child Benefit is a payment to help with the cost of bringing up children.
 
-You can claim Child Benefit for each child until they turn 16 (or 20 if in approved education or training).
-
-Current rates (2024-2025):
-- Eldest child: £24.50 per week
-- Other children: £16.30 per week each
+Current rates from 6 April 2026:
+- Eldest or only child: £27.05 per week
+- Each additional child: £17.90 per week
 
 Example for 2 children:
-- Eldest: £24.50/week
-- Second child: £16.30/week
-- Total: £40.80/week (£2,121.60/year)
+- Eldest or only child: £27.05 per week
+- Additional child: £17.90 per week
+- Total: £44.95 per week (£2,337.40 per year, using 52 weeks)
 
 High Income Child Benefit Charge:
-If your household income exceeds £50,000, you may need to repay some or all of the Child Benefit through self-assessment.`
+The charge threshold is over £60,000 for tax years starting from 2024-2025. It was over £50,000 for tax years up to and including 2023-2024.
+
+The charge is 1% of Child Benefit for every £200 of adjusted net income over £60,000 for tax years starting from 2024-2025. It is 100% at over £80,000.
+
+Official source: https://www.gov.uk/child-benefit/what-youll-get
+Charge guidance: https://www.gov.uk/child-benefit-tax-charge`
   },
   {
-    title: 'UK Passport Application Requirements',
+    title: 'UK first adult passport: documents',
     category: 'passports',
     source: 'gov.uk',
-    url: 'https://gov.uk/apply-for-passport',
-    sourceDate: '2024-01-01',
-    content: `What you'll need to apply for a UK passport.
+    url: 'https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply',
+    sourceDate: '2026-11-26',
+    content: `When applying for a first adult UK passport, the documents you need depend on your birth and circumstances.
 
-Documents required:
-1. Proof of identity (one of):
-   - Current valid passport
-   - Birth certificate (full version with parents' details)
-   - UK photocard driving licence
-   - National ID card
+For applicants born or adopted in the UK, HM Passport Office guidance requires original documents. A full birth or adoption certificate is needed. Applicants born on or after 1 January 1983 may also need evidence about a parent's UK nationality or immigration status, as listed by GOV.UK.
 
-2. Proof of residence (dated within last 3 months):
-   - Utility bill
-   - Council tax bill
-   - Bank statement
-   - Mortgage statement
+For applicants born outside the UK, naturalisation or registration certificates and passport evidence may be required. If circumstances do not match the guidance, applicants are told to use the passport application guidance booklet or follow the document requirements shown during the online application.
 
-3. Passport photographs:
-   - 6x4cm
-   - Recent (taken within last 6 months)
-   - In colour
-   - Not wearing glasses or sunglasses (unless for medical reasons)
-   - Clear face visible
+You must send original documents; photocopies are not accepted. You need an official copy if the original certificate is unavailable. Documents not in English or Welsh need a certified translation.
 
-4. Completed application form SP11 (standard adult application)
-
-5. Payment (fees apply, varies by application type)
-
-Processing times typically take 3-6 weeks for standard applications.`
+Official source: https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply
+Main application service: https://www.gov.uk/apply-first-adult-passport`
   },
   {
     title: 'Universal Credit - How Much You Can Get',

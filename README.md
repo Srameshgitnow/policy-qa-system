@@ -112,7 +112,7 @@ policy-qa-system/
 ### 1) Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/policy-qa-system.git
+git clone https://github.com/Srameshgitnow/policy-qa-system.git
 cd policy-qa-system
 ```
 

@@ -1,7 +1,7 @@
 {
   "name": "policy-qa-system",
   "version": "0.1.0",
-  "description": "Open-source RAG application for clear, source-cited answers to UK government policy questions",
+  "description": "Source-grounded Q&A for UK public policy using RAG. LangChain, PostgreSQL/pgvector, React, Node.",
   "private": true,
   "workspaces": [
     "backend",

@@ -221,3 +221,21 @@ The figures below are a current-source reference for 2026-27, not a transcript f
 For passport questions, use [GOV.UK — what documents you need for a first adult passport](https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply) rather than a generic document checklist. Requirements vary by birth, nationality and application circumstances. Supporting documents must be checked against the current application page before use.
 
 > Policy figures and requirements change. A RAG answer is not a guarantee of accuracy: always verify dates and amounts against the cited official source before relying on them.
+
+## Data sources and licensing
+
+Source material is public sector information from the following GOV.UK pages that are currently seeded or documented in this repository:
+
+- [Child Benefit: what you'll get](https://www.gov.uk/child-benefit/what-youll-get)
+- [High Income Child Benefit Charge](https://www.gov.uk/child-benefit-tax-charge)
+- [What documents you need for a first adult passport](https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply)
+- [Universal Credit](https://www.gov.uk/universal-credit)
+- [Statutory Maternity Allowance](https://www.gov.uk/maternity-allowance)
+
+Source material was checked or seeded on 29 November 2026, unless a dated record states otherwise. Before using time-sensitive answers, verify the amount or requirement on the current linked GOV.UK page.
+
+Source material contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+This repository's code is MIT licensed. The MIT licence does not apply to third-party source material, which keeps its original licence. This project does not use the Royal Arms or GOV.UK/departmental logos and is not affiliated with or endorsed by any government body.
+
+The application stores submitted questions and feedback in its database. It is not designed to require personal data, and users should not enter names, addresses, financial details, passport numbers or other sensitive personal information.

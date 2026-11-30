@@ -24,16 +24,16 @@ function getChatModel() {
   if (process.env.CLAUDE_API_KEY) {
     return new ChatAnthropic({
       anthropicApiKey: process.env.CLAUDE_API_KEY,
-      model: 'claude-3-5-sonnet-20241022',
-      temperature: 0.7
+      model: process.env.CLAUDE_MODEL || 'claude-sonnet-5-5',
+      temperature: 0
     });
   }
 
   if (process.env.OPENAI_API_KEY) {
     return new ChatOpenAI({
       openAIApiKey: process.env.OPENAI_API_KEY,
-      modelName: 'gpt-4',
-      temperature: 0.7
+      modelName: process.env.OPENAI_MODEL || 'gpt-4o',
+      temperature: 0
     });
   }
 
@@ -42,7 +42,7 @@ function getChatModel() {
 
 interface GeneratedAnswer {
   answer: string;
-  confidence: number;
+  confidence: number | null;
   sources: Array<{ title: string; url: string; excerpt: string }>;
   relatedPolicies: string[];
 }
@@ -65,47 +65,69 @@ User Question: ${query}
 Retrieved Policy Documents:
 ${sourcesContext}
 
-Please answer the question based on the policy documents provided. 
+Please answer the question based only on the policy documents provided.
 - Provide a clear, accurate answer in plain English (avoid jargon)
 - Include specific figures, dates, or requirements mentioned in the documents
-- At the end, list which sources you used
-- Rate your confidence in this answer (0-100) based on how directly the documents answer the question
+- At the end, list which source numbers you used
+- Rate your confidence from 0-100 based on how directly the documents answer the question
+- Return null for confidence when the documents do not provide enough evidence
 - Suggest 1-3 related policies that might be helpful
 
 Format your response as JSON with this structure:
 {
   "answer": "Your detailed answer here",
-  "confidence": 85,
-  "sources": [{"title": "Source Title", "excerpt": "Relevant quote"}],
+  "confidence": null,
+  "sources": [{"sourceNumber": 1, "excerpt": "Relevant exact quote"}],
   "relatedPolicies": ["Policy 1", "Policy 2"]
 }`;
 
     const message = await llm.invoke(prompt);
-    
-    // Parse the response
+
     const content = message.content as string;
     const jsonMatch = content.match(/\{[\s\S]*\}/);
-    
+
     if (!jsonMatch) {
       throw new Error('Failed to parse LLM response');
     }
 
     const parsedResponse = JSON.parse(jsonMatch[0]);
 
-    // Enrich sources with URLs
-    const enrichedSources = retrievedChunks
-      .slice(0, parsedResponse.sources?.length || 3)
-      .map((chunk, index) => ({
-        title: chunk.title,
-        url: chunk.url,
-        excerpt: parsedResponse.sources?.[index]?.excerpt || chunk.content.substring(0, 150)
-      }));
+    const sourceEntries = Array.isArray(parsedResponse.sources)
+      ? parsedResponse.sources
+      : [];
+
+    const enrichedSources = sourceEntries
+      .map((source: { sourceNumber?: number; excerpt?: string }) => {
+        const sourceNumber = source.sourceNumber;
+        if (
+          typeof sourceNumber !== 'number' ||
+          !Number.isInteger(sourceNumber) ||
+          sourceNumber < 1 ||
+          sourceNumber > retrievedChunks.length
+        ) {
+          return null;
+        }
+
+        const chunk = retrievedChunks[sourceNumber - 1];
+        return {
+          title: chunk.title,
+          url: chunk.url,
+          excerpt: typeof source.excerpt === 'string'
+            ? source.excerpt
+            : chunk.content.substring(0, 150)
+        };
+      })
+      .filter((source: { title: string; url: string; excerpt: string } | null): source is { title: string; url: string; excerpt: string } => source !== null);
 
     return {
       answer: parsedResponse.answer,
-      confidence: Math.min(100, Math.max(0, parsedResponse.confidence || 75)),
+      confidence: typeof parsedResponse.confidence === 'number'
+        ? Math.min(100, Math.max(0, parsedResponse.confidence))
+        : null,
       sources: enrichedSources,
-      relatedPolicies: parsedResponse.relatedPolicies || []
+      relatedPolicies: Array.isArray(parsedResponse.relatedPolicies)
+        ? parsedResponse.relatedPolicies
+        : []
     };
   } catch (error) {
     logger.error('Error generating answer:', error);

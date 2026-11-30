@@ -1,7 +1,7 @@
 import { RetrievedChunk } from '../retriever/index.js';
 interface GeneratedAnswer {
     answer: string;
-    confidence: number;
+    confidence: number | null;
     sources: Array<{
         title: string;
         url: string;

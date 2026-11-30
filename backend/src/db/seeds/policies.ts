@@ -99,7 +99,9 @@ Payment usually starts 2 weeks before your due date and continues for up to 39 w
 
 async function seedDatabase() {
   logger.info('Seeding database with sample policies...');
-  
+
+  await query('DELETE FROM policies');
+
   for (const policy of seedPolicies) {
     try {
       await query(

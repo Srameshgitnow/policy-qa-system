@@ -4,6 +4,9 @@
   "description": "Backend API for policy Q&A system",
   "main": "dist/index.js",
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "node --watch --import tsx src/index.ts",
     "build": "tsc",

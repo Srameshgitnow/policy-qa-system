@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Status: Active](https://img.shields.io/badge/Status-Active%20Development-blue.svg)]()
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933.svg)]()
+[![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933.svg)]()
 [![React](https://img.shields.io/badge/React-18-61DAFB.svg)]()
 
 A source-grounded AI app for asking questions about UK public policy in plain English.
@@ -101,7 +101,7 @@ policy-qa-system/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 24+
 - npm
 - Docker and Docker Compose
 - PostgreSQL with pgvector support, or the Dockerized Postgres service in this repo

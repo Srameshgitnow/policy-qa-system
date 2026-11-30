@@ -10,7 +10,7 @@ interface Question {
   id?: number;
   query: string;
   answer: string;
-  confidence: number;
+  confidence: number | null;
   sources: Source[];
   relatedPolicies: string[];
   createdAt?: string;
@@ -18,7 +18,7 @@ interface Question {
 
 interface Answer {
   answer: string;
-  confidence: number;
+  confidence: number | null;
   sources: Source[];
   relatedPolicies: string[];
 }

@@ -42,7 +42,7 @@ export const AnswerDisplay: React.FC<AnswerDisplayProps> = ({ question, isLoadin
               <div className="flex items-center gap-2">
                 <div className="text-right">
                   <p className="text-sm text-gray-600">Confidence</p>
-                  <p className="text-2xl font-bold text-blue-600">{question.confidence}%</p>
+                  <p className="text-2xl font-bold text-blue-600">{question.confidence === null ? 'Unavailable' : `${question.confidence}%`}</p>
                 </div>
               </div>
             </div>

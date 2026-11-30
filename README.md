@@ -7,6 +7,14 @@
 
 A source-grounded AI app for asking questions about UK public policy in plain English.
 
+> [!WARNING]
+> **Work in progress: for learning and local development only.**
+> Do not deploy this publicly or rely on its answers. Known gaps include
+> no authentication or rate limiting, incomplete ingestion and embeddings,
+> unverified citations and confidence scores, and no automated tests.
+> Always check official guidance on GOV.UK.
+> Progress is tracked in [Issues](https://github.com/Srameshgitnow/policy-qa-system/issues).
+
 > If you find this project useful, please support it:
 >
 > - ⭐ Star the repo on GitHub

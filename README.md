@@ -52,7 +52,7 @@ Policy Q&A is a RAG-style assistant for UK public policy questions. It can:
 
 - Source-grounded answers using retrieval-augmented generation
 - Clear UI for asking questions and exploring policy content
-- Relevant document citations for trust and transparency
+- Source links shown with answers (citation verification in progress)
 - Browseable policy data and document indexes
 - Dockerized local setup for easy onboarding
 - Open-source design with a transparent architecture
@@ -170,23 +170,17 @@ npm run dev
 
 This starts the backend and frontend together in local development mode.
 
-### 6) Seed or ingest content
+### 6) Seed policy content
 
 ```bash
 npm run seed:policies
-```
-
-If you want to populate the retrieval layer with additional documents:
-
-```bash
-npm run ingest:documents
 ```
 
 Open the frontend in your browser and start asking policy questions.
 
 ## Why this project matters
 
-This project is designed to make complex public information easier to understand, more transparent, and easier to search. It is a practical example of AI being used responsibly: answers are grounded in source material instead of relying on a black-box response.
+This project explores how retrieval and AI could make public information easier to understand. It is still in development.
 
 ## Independent project notice
 
@@ -247,3 +241,5 @@ Source material contains public sector information licensed under the [Open Gove
 This repository's code is MIT licensed. The MIT licence does not apply to third-party source material, which keeps its original licence. This project does not use the Royal Arms or GOV.UK/departmental logos and is not affiliated with or endorsed by any government body.
 
 The application stores submitted questions and feedback in its database. It is not designed to require personal data, and users should not enter names, addresses, financial details, passport numbers or other sensitive personal information.
+
+- Source links shown with answers (citation verification in progress)

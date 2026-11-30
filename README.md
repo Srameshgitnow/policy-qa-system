@@ -221,7 +221,7 @@ The figures below are a current-source reference for 2026-27, not a transcript f
 For passport questions, use [GOV.UK — what documents you need for a first adult passport](https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply) rather than a generic document checklist. Requirements vary by birth, nationality and application circumstances. Supporting documents must be checked against the current application page before use.
 
 > Policy figures and requirements change. A RAG answer is not a guarantee of accuracy: always verify dates and amounts against the cited official source before relying on them.
-
+  
 ## Data sources and licensing
 
 Source material is public sector information from the following GOV.UK pages that are currently seeded or documented in this repository:
